@@ -11,7 +11,6 @@ import {
   Product,
   ScreenId,
 } from './data/mockData';
-import { StatusBar } from './components/StatusBar';
 import { BottomNav } from './components/BottomNav';
 import { SplashScreen } from './screens/SplashScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -23,19 +22,6 @@ import { TrackingScreen } from './screens/TrackingScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { AdminScreen } from './screens/AdminScreen';
 import { CourierScreen } from './screens/CourierScreen';
-
-const SCREEN_TABS: { id: ScreenId; label: string }[] = [
-  { id: 'splash', label: '1. البداية' },
-  { id: 'home', label: '2. الرئيسية' },
-  { id: 'categories', label: '3. الأقسام' },
-  { id: 'product', label: '4. المنتج' },
-  { id: 'cart', label: '5. السلة' },
-  { id: 'checkout', label: '6. إتمام الطلب' },
-  { id: 'tracking', label: '7. تتبع الطلب' },
-  { id: 'profile', label: '8. حسابي' },
-  { id: 'admin', label: '9. لوحة الإدارة' },
-  { id: 'courier', label: '10. المندوب' },
-];
 
 export const App: React.FC = () => {
   const [screen, setScreen] = useState<ScreenId>('home');
@@ -210,41 +196,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-stage">
-      {/* Quick screen-preview bar */}
-      <div className="desktop-toolbar">
-        <div className="toolbar-brand">
-          <span
-            style={{
-              background: '#F9DF0B',
-              color: '#111',
-              borderRadius: '8px',
-              padding: '3px 8px',
-              fontWeight: 900,
-              fontSize: '12px',
-            }}
-          >
-            الشماسي
-          </span>
-          <span>معاينة جميع الشاشات (10 واجهات تفاعلية)</span>
-        </div>
-
-        <div className="toolbar-pills">
-          {SCREEN_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`toolbar-pill ${screen === tab.id ? 'active' : ''}`}
-              onClick={() => navigateTo(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Mobile Phone Frame */}
-      <main className="phone-frame" aria-label="تطبيق الشماسي">
-        <StatusBar variant={screen === 'splash' ? 'yellow' : 'dark'} />
+      <main className="phone-frame" aria-label="تطبيق مركز الشماسي للرياضة">
 
         {screen === 'splash' && <SplashScreen onStart={() => navigateTo('home')} />}
 
