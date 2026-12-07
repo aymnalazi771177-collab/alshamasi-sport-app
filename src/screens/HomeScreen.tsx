@@ -2,10 +2,7 @@ import React from 'react';
 import {
   MapPin,
   Search,
-  Shirt,
-  Shield,
   LayoutGrid,
-  Dumbbell,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductIllustration } from '../components/ProductIllustration';
@@ -55,22 +52,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   });
 
   const renderCategoryIcon = (key: CategoryKey) => {
-    switch (key) {
-      case 'كرة القدم':
-        return <SoccerBallIcon />;
-      case 'أحذية':
-        return <ShoeIcon />;
-      case 'ملابس':
-        return <Shirt size={22} strokeWidth={2.2} />;
-      case 'الكل':
-        return <LayoutGrid size={22} strokeWidth={2.2} />;
-      case 'الإكسسوارات':
-        return <Shield size={22} strokeWidth={2.2} />;
-      case 'أدوات رياضية':
-        return <Dumbbell size={22} strokeWidth={2.2} />;
-      default:
-        return <LayoutGrid size={22} />;
-    }
+    const illustrationByCategory: Partial<Record<CategoryKey, 'ball' | 'shoe' | 'tshirt' | 'bag' | 'dumbbells'>> = {
+      'كرة القدم': 'ball',
+      'أحذية': 'shoe',
+      'ملابس': 'tshirt',
+      'الإكسسوارات': 'bag',
+      'أدوات رياضية': 'dumbbells',
+    };
+    const visual = illustrationByCategory[key];
+    return visual
+      ? <ProductIllustration type={visual} size={38} />
+      : <LayoutGrid size={28} strokeWidth={2.1} />;
   };
 
   return (
@@ -233,18 +225,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '6px',
+                gap: '7px',
                 cursor: 'pointer',
                 borderRadius: '14px',
               }}
             >
               <div
                 style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: '#F4F4F5',
-                  border: '1.5px solid #18181B',
+                  width: '58px',
+                  height: '52px',
+                  borderRadius: '13px',
+                  background: 'linear-gradient(145deg, #FFFFFF 0%, #F0F0F0 100%)',
+                  border: '1px solid #E4E4E7',
                   color: '#111111',
                   display: 'flex',
                   alignItems: 'center',
