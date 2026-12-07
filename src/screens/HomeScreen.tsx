@@ -22,20 +22,6 @@ interface HomeScreenProps {
   onViewAllOffers: () => void;
 }
 
-const SoccerBallIcon: React.FC = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <circle cx="12" cy="12" r="9.5" />
-    <polygon points="12,7.5 16,10.5 14.5,15 9.5,15 8,10.5" fill="currentColor" stroke="none" />
-    <path d="M12 2.5V7.5M16 10.5L21 9M14.5 15L17.5 19.5M9.5 15L6.5 19.5M8 10.5L3 9" />
-  </svg>
-);
-
-const ShoeIcon: React.FC = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M3 16.5C3 17.6 3.9 18.5 5 18.5H20C21.1 18.5 21.8 17.4 21.4 16.4C21.1 15.6 20.1 15.1 19 14.9C16.2 14.3 13.9 12.6 12.3 10.5C11.5 9.5 10.2 9.4 9.2 10.1C8.3 10.7 7.1 10.5 6.4 9.7C5.8 9 4.7 9.2 4.3 10C3.4 12 3 14.3 3 16.5Z" />
-  </svg>
-);
-
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   searchQuery,
   onSearchChange,
