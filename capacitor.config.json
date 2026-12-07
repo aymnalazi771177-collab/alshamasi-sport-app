@@ -1,0 +1,8 @@
+{
+  "appId": "com.alshamasi.sport",
+  "appName": "مركز الشماسي للرياضة",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
