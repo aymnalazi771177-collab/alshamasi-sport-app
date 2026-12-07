@@ -23,7 +23,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onStart }) => {
         alignItems: 'center',
         background:
           'linear-gradient(180deg, #FFEE00 0%, #F9DF0B 38%, #DEC309 53%, #5F5414 68%, #1E1E11 84%, #11120B 100%)',
-        padding: '104px 24px 44px',
+        padding: '56px 24px 36px',
         cursor: 'pointer',
         overflow: 'hidden',
       }}
