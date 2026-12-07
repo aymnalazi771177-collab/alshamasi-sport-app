@@ -38,15 +38,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   }
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
       <img
         src={LOGO_SRC}
         alt="شعار مركز الشماسي للرياضة"
         style={{ width: 42, height: 42, objectFit: 'cover', borderRadius: '50%', border: '1px solid #111' }}
       />
-      <div style={{ lineHeight: 1.15 }}>
-        <div style={{ fontSize: 16, fontWeight: 900, color: '#F0E900' }}>الشماسي</div>
-        <div style={{ fontSize: 9, fontWeight: 700, color: '#F4F4F5' }}>مركز الشماسي للرياضة</div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4, lineHeight: 1.3 }}>
+        <div style={{ fontSize: 17, lineHeight: 1.25, fontWeight: 900, color: '#F0E900', letterSpacing: '0.1px' }}>الشماسي</div>
+        <div style={{ fontSize: 9.5, lineHeight: 1.35, fontWeight: 700, color: '#F4F4F5' }}>مركز الشماسي للرياضة</div>
       </div>
     </div>
   );
