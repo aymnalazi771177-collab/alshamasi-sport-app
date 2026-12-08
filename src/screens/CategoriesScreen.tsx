@@ -144,7 +144,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <ProductIllustration type={item.visual} size={96} />
+                  <span className="category-icon-yellow"><ProductIllustration type={item.visual} size={96} /></span>
                 </div>
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141414', marginTop: '6px' }}>
                   {item.label}
