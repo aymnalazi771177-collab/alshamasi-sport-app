@@ -1,3 +1,4 @@
+import { ProductIllustration } from '../components/ProductIllustration';
 import React, { useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import {
