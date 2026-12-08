@@ -5,7 +5,7 @@ import accessoryIcon from '../../icons/accessory.png';
 import sportsIcon from '../../icons/sports.png';
 import { ProductIllustration } from '../components/ProductIllustration';
 import React, { useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X, House } from 'lucide-react';
 import {
   CATEGORIES_GRID,
   CategoryKey,
@@ -158,7 +158,11 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <img src={iconByCategory[item.key] || sportsIcon} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
+                  {item.key === 'الرياضة المنزلية' ? (
+                    <House size={76} strokeWidth={1.8} color="#141414" />
+                  ) : (
+                    <img src={iconByCategory[item.key] || sportsIcon} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
+                  )}
                 </div>
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141414', marginTop: '6px' }}>
                   {item.label}
