@@ -143,29 +143,30 @@ export const ProductIllustration: React.FC<ProductIllustrationProps> = ({
       return (
         <svg width={size} height={size * 0.92} viewBox="0 0 160 155" fill="none">
           <defs>
-            <radialGradient id={`bl_${uid}`} cx="36%" cy="32%" r="65%">
+            <radialGradient id={`bl_${uid}`} cx="34%" cy="28%" r="72%">
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="65%" stopColor="#F4F4F5" />
-              <stop offset="100%" stopColor="#A1A1AA" />
+              <stop offset="72%" stopColor="#F4F4F5" />
+              <stop offset="100%" stopColor="#B8B8BC" />
             </radialGradient>
+            <clipPath id={`bc_${uid}`}><circle cx="80" cy="73" r="57" /></clipPath>
           </defs>
-          <ellipse cx="80" cy="140" rx="46" ry="8" fill="rgba(0,0,0,0.18)" />
-          <circle cx="80" cy="74" r="58" fill={`url(#bl_${uid})`} stroke="#27272A" strokeWidth="2" />
-          {/* Center pentagon */}
-          <path d="M80 51L100 66L92 90H68L60 66L80 51Z" fill="#18181B" />
-          {/* Outer pentagons */}
-          <path
-            d="M80 16L95 27L80 38L65 27L80 16ZM26 56L41 53L47 69L34 79L23 68L26 56ZM134 56L137 68L126 79L113 69L119 53L134 56ZM46 116L62 106L72 120L63 130L45 125L46 116ZM114 116L115 125L97 130L88 120L98 106L114 116Z"
-            fill="#18181B"
-          />
-          {/* Seams */}
-          <path
-            d="M80 38V51M100 66L113 69M92 90L98 106M68 90L62 106M60 66L47 69"
-            stroke="#52525B"
-            strokeWidth="2.2"
-          />
-          {/* Specular studio shine */}
-          <ellipse cx="62" cy="44" rx="18" ry="10" transform="rotate(-24 62 44)" fill="rgba(255,255,255,0.55)" />
+          <ellipse cx="80" cy="139" rx="45" ry="7" fill="rgba(0,0,0,0.16)" />
+          <g clipPath={`url(#bc_${uid})`}>
+            <circle cx="80" cy="73" r="57" fill={`url(#bl_${uid})`} />
+            {/* Traditional football panel layout: central pentagon and surrounding hexagons */}
+            <path d="M80 48L101 63L93 87H67L59 63L80 48Z" fill="#171717" stroke="#333" strokeWidth="1.5" />
+            <path d="M80 15L101 21L108 39L101 63L80 48L59 63L52 39L59 21Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M23 51L40 37L52 39L59 63L40 78L19 70Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M137 51L120 37L108 39L101 63L120 78L141 70Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M40 78L59 63L67 87L59 110L40 119L23 100Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M120 78L101 63L93 87L101 110L120 119L137 100Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M59 110L67 87H93L101 110L80 133L59 125Z" fill="#F7F7F7" stroke="#777" strokeWidth="2" />
+            <path d="M19 70L40 78L40 119L25 112L12 91Z" fill="#171717" />
+            <path d="M141 70L120 78L120 119L135 112L148 91Z" fill="#171717" />
+            <path d="M59 125L80 133L101 125L96 145H64Z" fill="#171717" />
+            <ellipse cx="62" cy="39" rx="18" ry="9" transform="rotate(-25 62 39)" fill="rgba(255,255,255,0.6)" />
+          </g>
+          <circle cx="80" cy="73" r="57" stroke="#555" strokeWidth="1.8" />
         </svg>
       );
 
