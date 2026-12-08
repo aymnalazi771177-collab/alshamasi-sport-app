@@ -229,7 +229,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   justifyContent: 'center',
                 }}
               >
-                <span className="category-icon-yellow">{renderCategoryIcon(cat.key)}</span>
+                {renderCategoryIcon(cat.key)}
               </div>
               <span style={{ fontSize: '11.5px', fontWeight: 800, color: '#141414' }}>
                 {cat.label}
