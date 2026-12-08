@@ -27,11 +27,19 @@ jobs:
       - name: Install app dependencies
         run: npm ci
       - name: Install Capacitor
-        run: npm install --no-save @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+        run: npm install --no-save @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/assets
       - name: Build web app for Android
         run: npm run build
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate branded Android launcher icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p assets
+          convert public/alshamasi-logo.jpg -resize 1024x1024 -gravity center -extent 1024x1024 assets/logo.png
+          ICON_BG="#$(convert public/alshamasi-logo.jpg -format '%[hex:p{0,0}]' info: | cut -c1-6)"
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor "$ICON_BG" --iconBackgroundColorDark "$ICON_BG"
       - name: Sync web assets into Android
         run: npx cap sync android
       - name: Build debug APK
