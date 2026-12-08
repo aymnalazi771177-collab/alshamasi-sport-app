@@ -1,3 +1,8 @@
+import footballIcon from '../../icons/football.png';
+import shoeIcon from '../../icons/sport-shoe.png';
+import shirtIcon from '../../icons/casual-t-shirt-.png';
+import accessoryIcon from '../../icons/accessory.png';
+import sportsIcon from '../../icons/sports.png';
 import { ProductIllustration } from '../components/ProductIllustration';
 import React from 'react';
 import {
@@ -39,11 +44,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const renderCategoryIcon = (key: CategoryKey) => {
     const iconByCategory: Partial<Record<CategoryKey, string>> = {
-      'كرة القدم': './icons/football.png',
-      'أحذية': './icons/sport-shoe.png',
-      'ملابس': './icons/casual-t-shirt-.png',
-      'الإكسسوارات': './icons/accessory.png',
-      'أدوات رياضية': './icons/sports.png',
+      'كرة القدم': footballIcon,
+      'أحذية': shoeIcon,
+      'ملابس': shirtIcon,
+      'الإكسسوارات': accessoryIcon,
+      'أدوات رياضية': sportsIcon,
     };
     const src = iconByCategory[key];
     return src
