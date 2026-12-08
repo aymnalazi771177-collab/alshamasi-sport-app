@@ -1,3 +1,8 @@
+import footballIcon from '../../icons/football.png';
+import shoeIcon from '../../icons/sport-shoe.png';
+import shirtIcon from '../../icons/casual-t-shirt-.png';
+import accessoryIcon from '../../icons/accessory.png';
+import sportsIcon from '../../icons/sports.png';
 import { ProductIllustration } from '../components/ProductIllustration';
 import React, { useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
@@ -122,12 +127,12 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {CATEGORIES_GRID.map((item) => {
               const iconByCategory: Partial<Record<CategoryKey, string>> = {
-                'أحذية': './icons/sport-shoe.png',
-                'ملابس': './icons/casual-t-shirt-.png',
-                'أدوات رياضية': './icons/sports.png',
-                'كرة القدم': './icons/football.png',
-                'الرياضة المنزلية': './icons/sports.png',
-                'الإكسسوارات': './icons/accessory.png',
+                'أحذية': shoeIcon,
+                'ملابس': shirtIcon,
+                'أدوات رياضية': sportsIcon,
+                'كرة القدم': footballIcon,
+                'الرياضة المنزلية': sportsIcon,
+                'الإكسسوارات': accessoryIcon,
               };
               return (
               <button
@@ -153,7 +158,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <img src={iconByCategory[item.key] || './icons/sports.png'} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
+                  <img src={iconByCategory[item.key] || sportsIcon} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
                 </div>
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141414', marginTop: '6px' }}>
                   {item.label}
