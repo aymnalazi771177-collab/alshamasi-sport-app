@@ -5,7 +5,6 @@ import {
   LayoutGrid,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
-import { ProductIllustration } from '../components/ProductIllustration';
 import {
   CategoryKey,
   HOME_QUICK_CATEGORIES,
@@ -38,16 +37,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   });
 
   const renderCategoryIcon = (key: CategoryKey) => {
-    const illustrationByCategory: Partial<Record<CategoryKey, 'ball' | 'shoe' | 'tshirt' | 'bag' | 'dumbbells'>> = {
-      'كرة القدم': 'ball',
-      'أحذية': 'shoe',
-      'ملابس': 'tshirt',
-      'الإكسسوارات': 'bag',
-      'أدوات رياضية': 'dumbbells',
+    const iconByCategory: Partial<Record<CategoryKey, string>> = {
+      'كرة القدم': '/icons/football.png',
+      'أحذية': '/icons/sport-shoe.png',
+      'ملابس': '/icons/casual-t-shirt-.png',
+      'الإكسسوارات': '/icons/accessory.png',
+      'أدوات رياضية': '/icons/sports.png',
     };
-    const visual = illustrationByCategory[key];
-    return visual
-      ? <ProductIllustration type={visual} size={38} />
+    const src = iconByCategory[key];
+    return src
+      ? <img src={src} alt="" style={{ width: 38, height: 38, objectFit: 'contain' }} />
       : <LayoutGrid size={28} strokeWidth={2.1} />;
   };
 
