@@ -122,12 +122,12 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {CATEGORIES_GRID.map((item) => {
               const iconByCategory: Partial<Record<CategoryKey, string>> = {
-                'أحذية': '/icons/sport-shoe.png',
-                'ملابس': '/icons/casual-t-shirt-.png',
-                'أدوات رياضية': '/icons/sports.png',
-                'كرة القدم': '/icons/football.png',
-                'الرياضة المنزلية': '/icons/sports.png',
-                'الإكسسوارات': '/icons/accessory.png',
+                'أحذية': `${import.meta.env.BASE_URL}icons/sport-shoe.png`,
+                'ملابس': `${import.meta.env.BASE_URL}icons/casual-t-shirt-.png`,
+                'أدوات رياضية': `${import.meta.env.BASE_URL}icons/sports.png`,
+                'كرة القدم': `${import.meta.env.BASE_URL}icons/football.png`,
+                'الرياضة المنزلية': `${import.meta.env.BASE_URL}icons/sports.png`,
+                'الإكسسوارات': `${import.meta.env.BASE_URL}icons/accessory.png`,
               };
               return (
               <button
@@ -153,7 +153,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <img src={iconByCategory[item.key] || '/icons/sports.png'} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
+                  <img src={iconByCategory[item.key] || `${import.meta.env.BASE_URL}icons/sports.png`} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
                 </div>
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141414', marginTop: '6px' }}>
                   {item.label}
