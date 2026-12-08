@@ -1,3 +1,4 @@
+import { ProductIllustration } from '../components/ProductIllustration';
 import React from 'react';
 import {
   MapPin,
