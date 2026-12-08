@@ -7,7 +7,6 @@ import {
   Product,
   formatYER,
 } from '../data/mockData';
-import { ProductIllustration } from '../components/ProductIllustration';
 
 interface CategoriesScreenProps {
   selectedCategory: CategoryKey;
@@ -120,7 +119,16 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
       <div className="screen-body" style={{ padding: '12px 13px 18px' }}>
         {!showProductsList ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-            {CATEGORIES_GRID.map((item) => (
+            {CATEGORIES_GRID.map((item) => {
+              const iconByCategory: Partial<Record<CategoryKey, string>> = {
+                'أحذية': '/icons/sport-shoe.png',
+                'ملابس': '/icons/casual-t-shirt-.png',
+                'أدوات رياضية': '/icons/sports.png',
+                'كرة القدم': '/icons/football.png',
+                'الرياضة المنزلية': '/icons/sports.png',
+                'الإكسسوارات': '/icons/accessory.png',
+              };
+              return (
               <button
                 key={item.key}
                 type="button"
@@ -144,13 +152,14 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
                     justifyContent: 'center',
                   }}
                 >
-                  <ProductIllustration type={item.visual} size={96} />
+                  <img src={iconByCategory[item.key] || '/icons/sports.png'} alt="" style={{ width: 96, height: 96, objectFit: 'contain' }} />
                 </div>
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141414', marginTop: '6px' }}>
                   {item.label}
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <>
