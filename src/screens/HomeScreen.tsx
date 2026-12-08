@@ -39,11 +39,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const renderCategoryIcon = (key: CategoryKey) => {
     const iconByCategory: Partial<Record<CategoryKey, string>> = {
-      'كرة القدم': `${import.meta.env.BASE_URL}icons/football.png`,
-      'أحذية': `${import.meta.env.BASE_URL}icons/sport-shoe.png`,
-      'ملابس': `${import.meta.env.BASE_URL}icons/casual-t-shirt-.png`,
-      'الإكسسوارات': `${import.meta.env.BASE_URL}icons/accessory.png`,
-      'أدوات رياضية': `${import.meta.env.BASE_URL}icons/sports.png`,
+      'كرة القدم': './icons/football.png',
+      'أحذية': './icons/sport-shoe.png',
+      'ملابس': './icons/casual-t-shirt-.png',
+      'الإكسسوارات': './icons/accessory.png',
+      'أدوات رياضية': './icons/sports.png',
     };
     const src = iconByCategory[key];
     return src
