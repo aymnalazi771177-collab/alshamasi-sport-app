@@ -271,13 +271,3 @@ textarea {
 }
 
 
-/* Category artwork uses the exact yellow from the Shamsi brand */
-.category-icon-yellow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: sepia(1) saturate(5.5) hue-rotate(2deg) brightness(0.96);
-}
-.category-icon-yellow svg {
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
-}
